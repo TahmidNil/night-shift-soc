@@ -1,0 +1,115 @@
+:root {
+  --desk: #1d4a50;
+  --desk-line: #3a6a70;
+  --desk-text: #e4efec;
+  --pink: #f7dade;
+  --pink-line: #d99aa4;
+  --canary: #f8e795;
+  --white: #fbfcfa;
+  --ink: #26255e;
+  --stamp: #b3182d;
+  --form: "Franklin Gothic Medium", "ITC Franklin Gothic", "Libre Franklin", "Arial Narrow", Arial, sans-serif;
+  --typed: "Courier New", Courier, "Liberation Mono", monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  background: var(--desk); color: var(--desk-text);
+  font: 1.0625rem/1.5 var(--form);
+}
+header, main, footer, #status { width: min(68rem, 100% - 2rem); margin-inline: auto; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; min-height: 4.5rem; }
+.name { margin: 0; font-size: 1.25rem; }
+/* The connect button is translucent; give it light paper to sit on. */
+polli-connect { background: var(--white); border-radius: 999px; }
+main { flex: 1; outline: none; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 2rem; padding: 2rem 0 1.5rem; font-size: .9375rem; }
+footer p { margin: 0; max-width: 60ch; }
+h1 { margin: 0 0 1rem; font-size: clamp(2.4rem, 6vw, 4.25rem); line-height: 1.02; font-weight: 500; letter-spacing: -.015em; max-width: 15ch; text-wrap: balance; }
+h2 { margin: 0 0 .75rem; font-size: 1.6rem; line-height: 1.15; font-weight: 500; }
+p { max-width: 68ch; }
+
+/* Forms: the ticket is pink stock, WARDEN's notes are canary, yours are white. */
+.sheet { color: var(--ink); padding: 1.5rem; position: relative; }
+.pink { background: var(--pink); }
+.canary { background: var(--canary); }
+.white { background: var(--white); }
+.canary p { margin: 0 0 .75rem; font-family: var(--typed); font-weight: 700; overflow-wrap: anywhere; }
+.canary p:last-child { margin-bottom: 0; }
+.from { font-family: var(--form) !important; font-weight: 500 !important; }
+
+.landing { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; padding: 2.5rem 0; }
+.landing > div > p { font-size: 1.1875rem; }
+.landing .canary { transform: rotate(1.2deg); }
+
+.progress { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .25rem 1.5rem; margin: .5rem 0 1rem; }
+.progress p { margin: 0; }
+.board { display: grid; grid-template-columns: 1.55fr 1fr; align-items: start; gap: 1.25rem; }
+.stack { display: grid; gap: 1.25rem; }
+.landing > *, .board > *, .review > *, .stack > * { min-width: 0; }
+.pink h2 { padding-bottom: .75rem; border-bottom: 2px solid var(--pink-line); }
+.facts { list-style: none; margin: 0; padding: 0; font: 700 1rem/1.5 var(--typed); }
+.facts li { padding: .55rem 0; border-bottom: 1px solid var(--pink-line); overflow-wrap: anywhere; }
+
+label { display: block; margin-bottom: .35rem; }
+input, textarea {
+  width: 100%; padding: .65rem .75rem; border: 2px solid var(--ink); border-radius: 0;
+  background: #fff; color: var(--ink); font: 700 1rem/1.45 var(--typed);
+}
+textarea { min-height: 6.5rem; resize: vertical; }
+.ask { display: flex; gap: .5rem; margin-top: .35rem; }
+.ask button { flex: none; }
+main button {
+  font: 500 1.0625rem/1.2 var(--form); min-height: 2.75rem; padding: .6rem 1.1rem;
+  border: 2px solid var(--ink); border-radius: 0; background: var(--ink); color: #fff; cursor: pointer;
+}
+main button:hover:not(:disabled) { background: #3d3c86; }
+main button:disabled { opacity: .5; cursor: not-allowed; }
+main .start { background: var(--canary); color: var(--ink); border-color: var(--canary); font-size: 1.1875rem; padding: .8rem 1.5rem; }
+main .start:hover:not(:disabled) { background: #fff3b8; }
+:focus-visible { outline: 3px solid var(--canary); outline-offset: 3px; }
+main:focus-visible { outline: none; }
+.sheet :focus-visible { outline-color: var(--stamp); }
+
+/* The three rubber stamps. */
+.stamps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-top: 1rem; }
+main .stamps button { background: transparent; color: var(--stamp); border: 3px solid var(--stamp); padding: .7rem .5rem; font-size: 1.25rem; }
+main .stamps button:hover:not(:disabled) { background: var(--stamp); color: #fff; }
+.stamps span { display: block; font-size: .9375rem; line-height: 1.25; margin-top: .25rem; }
+.mark {
+  position: absolute; right: 1.25rem; bottom: 1rem; padding: .1rem .8rem; pointer-events: none;
+  color: var(--stamp); border: 5px double var(--stamp); font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.25;
+  transform: rotate(-9deg); mix-blend-mode: multiply; animation: slam .18s ease-in;
+}
+.stamped { padding-bottom: 5.75rem; overflow: clip; }
+@keyframes slam { from { transform: rotate(-9deg) scale(1.7); opacity: 0; } }
+
+.score { font-size: 2.75rem; line-height: 1; margin: 0 0 .75rem; }
+.score small { font-size: 1.0625rem; }
+.white p { margin: 0 0 .75rem; }
+.white p:last-of-type { margin-bottom: 1rem; }
+
+.review { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.25rem; align-items: start; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; font-weight: 500; padding: .5rem .5rem .5rem 0; border-bottom: 1px solid var(--pink-line); vertical-align: top; }
+td:last-child, th:last-child { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+
+/* Stays in view, so a slow answer never looks like a dead button. */
+#status { position: sticky; bottom: 0; max-width: none; min-height: 1.5rem; margin-block: 1rem 0; }
+#status:not(:empty) { padding: .75rem 1rem; background: var(--canary); color: var(--ink); }
+.error { background: var(--white); color: var(--ink); padding: 1rem 1.25rem; margin-top: 1.25rem; border-left: 8px solid var(--stamp); }
+.error p { margin: 0 0 .75rem; }
+.error a { color: inherit; }
+
+@media (max-width: 52rem) {
+  .landing, .board, .review { grid-template-columns: 1fr; gap: 1.25rem; }
+  .landing { padding: 1.5rem 0; }
+  .landing .canary { transform: none; }
+}
+@media (max-width: 30rem) {
+  .sheet { padding: 1.1rem; }
+  .stamped { padding-bottom: 5rem; }
+  .stamps { grid-template-columns: 1fr; }
+  .stamps span { display: inline; margin-left: .4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .mark { animation: none; } }

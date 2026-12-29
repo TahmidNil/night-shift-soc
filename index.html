@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift SOC</title>
+<meta name="description" content="An AI runs the security operations center. You are its junior analyst.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23f3c9cf'/%3E%3Cpath d='M7 17l6 6L25 9' fill='none' stroke='%23b3182d' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <p class="name">Night Shift SOC</p>
+  <polli-connect budget="1" expiry="7" models="openai/gpt-5.4-nano"></polli-connect>
+</header>
+
+<main id="main" tabindex="-1"></main>
+<p id="status" role="status"></p>
+
+<footer>
+  <p>Every company, person and alert here is made up. Play uses your own Pollinations balance; quest credit works.</p>
+  <a href="https://pollinations.ai/?ref=badge"><img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai" width="174" height="20"></a>
+</footer>
+</body>
+</html>
